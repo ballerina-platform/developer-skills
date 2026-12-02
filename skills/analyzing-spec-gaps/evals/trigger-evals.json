@@ -1,0 +1,11 @@
+[
+  {"prompt": "Run a spec gap analysis on module-ballerina-grpc", "should_trigger": true},
+  {"prompt": "Does this library conform to its specification?", "should_trigger": true},
+  {"prompt": "Check whether this PR breaks anything in the spec", "should_trigger": true},
+  {"prompt": "Find all places where the http implementation differs from docs/spec/spec.md", "should_trigger": true},
+  {"prompt": "Which spec rules have no tests?", "should_trigger": true},
+  {"prompt": "Write a spec for the library", "should_trigger": false},
+  {"prompt": "Create GitHub issues from the gap report", "should_trigger": false},
+  {"prompt": "Review PR 1841 for code quality", "should_trigger": false},
+  {"prompt": "Compare our library with Python's requests library", "should_trigger": false}
+]

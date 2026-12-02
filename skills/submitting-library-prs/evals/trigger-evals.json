@@ -1,0 +1,10 @@
+[
+  {"prompt": "Open a PR for my changes", "should_trigger": true},
+  {"prompt": "Write the PR description for this branch", "should_trigger": true},
+  {"prompt": "Backport this fix to the 2201.13.x branch", "should_trigger": true},
+  {"prompt": "Prepare this change for review and tick the template checklist", "should_trigger": true},
+  {"prompt": "What should the commit message be for this fix?", "should_trigger": true},
+  {"prompt": "Review PR 1841", "should_trigger": false},
+  {"prompt": "Run the build", "should_trigger": false},
+  {"prompt": "File the spec gap issues", "should_trigger": false}
+]

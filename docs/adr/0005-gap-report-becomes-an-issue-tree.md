@@ -1,0 +1,3 @@
+# Gap reports become an epic, section issues and leaf issues
+
+All Spec gaps are filed as GitHub issues, never as spec-PR comments (the HTTP campaign's spec-PR comments were a one-off). The tree is Epic (in `wso2/product-integrator`), Section issues and Leaf issues (in `ballerina-platform/ballerina-library`), linked with native sub-issues. Spec-text problems and untested SHOULD/MAY rules are aggregated into one Leaf issue each per Section issue to avoid flooding the tracker; untested rules whose keyword is MUST, and bugs, get individual Leaf issues. Plain (present-tense) rules count toward MUST coverage but are filed in aggregate, since most rules in a guide-format Spec are plain.

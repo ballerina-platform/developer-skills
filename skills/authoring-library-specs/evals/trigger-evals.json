@@ -1,0 +1,11 @@
+[
+  {"prompt": "Write the spec for the module-ballerina-tcp library", "should_trigger": true},
+  {"prompt": "Rewrite docs/spec/spec.md to follow the library specification guide", "should_trigger": true},
+  {"prompt": "Derive a specification from this tool's implementation", "should_trigger": true},
+  {"prompt": "This library has no spec yet, can you create one?", "should_trigger": true},
+  {"prompt": "Update the spec section for the retry config I just changed", "should_trigger": true},
+  {"prompt": "Find gaps between the spec and the implementation", "should_trigger": false},
+  {"prompt": "Write a Ballerina by Example for the HTTP client", "should_trigger": false},
+  {"prompt": "Write the spec for this generated Salesforce connector", "should_trigger": false},
+  {"prompt": "Run the build", "should_trigger": false}
+]
