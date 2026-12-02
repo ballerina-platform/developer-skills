@@ -10,6 +10,8 @@ A **Spec gap** is any difference between the Spec and the Library: an implementa
 
 **Paths.** `<skill-dir>` is the directory containing this SKILL.md. `scripts/...` and `references/...` are relative to it; every other path (`docs/spec/spec.md`, `.spec-gap/`, ...) is relative to the library repository root. Run scripts from the repository root as `python3 <skill-dir>/scripts/<name>.py`.
 
+**Worktree.** Work in a separate git worktree by default, never in the user's own checkout; see [worktrees.md](references/worktrees.md).
+
 ## Hard rules
 
 1. **Never file, post or push.** Output is local files. `filing-spec-gap-issues` creates issues; `reviewing-library-prs` posts PR comments.

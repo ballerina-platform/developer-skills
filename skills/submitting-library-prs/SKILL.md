@@ -10,6 +10,8 @@ Take a finished change to a reviewable PR that follows the Ballerina library con
 
 **Paths.** `<skill-dir>` is the directory containing this SKILL.md. `scripts/...` and `references/...` are relative to it; every other path (`docs/spec/spec.md`, `.spec-gap/`, ...) is relative to the library repository root. Run scripts from the repository root as `python3 <skill-dir>/scripts/<name>.py`.
 
+**Worktree.** Work in a separate git worktree by default, never in the user's own checkout; see [worktrees.md](references/worktrees.md).
+
 ## Hard rules
 
 1. **Never push, create the PR, or request reviewers without an explicit yes from the user in this session.** Prepare locally first and show the result.
@@ -21,7 +23,7 @@ Take a finished change to a reviewable PR that follows the Ballerina library con
 
 ## Steps
 
-1. **Inspect.** `git status`, current branch, default branch (`master` or `main`: `git symbolic-ref refs/remotes/origin/HEAD`), remotes (contributors work from forks), commits ahead of base. Refuse to prepare a PR from the default branch; offer to create a branch (any short slug; the repo has no branch convention).
+1. **Inspect.** `git status`, current branch, default branch (`master` or `main`: `git symbolic-ref refs/remotes/origin/HEAD`), remotes (contributors work from forks), commits ahead of base. Refuse to prepare a PR from the default branch; offer to create a branch in a worktree (any short slug; the repo has no branch convention).
 2. **Pre-flight.** Work through [preflight.md](references/preflight.md): linked issue, build, tests, changelog, Spec impact, native image, generated files.
 3. **Commits.** Make sure commit subjects follow the format and that each commit is a coherent step. Do not squash or rewrite unless asked; the squash-merge uses the PR title anyway.
 4. **Title.** Propose it yourself; do not ask the user to write it. Derive it from the diff, the commits and the linked issue: choose the type from what the change does ([conventional-commits.md](references/conventional-commits.md)), the scope from the area touched, and a subject that states the outcome in imperative mood. Validate it with `python3 <skill-dir>/scripts/check_title.py "<title>"`. Show the proposal with a one-line reason for the type (for example "fix: it brings the listener in line with spec rule 3.2/r4"). The user may reword it freely in the conventional format; only a change away from the format triggers the warning below.

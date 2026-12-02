@@ -10,6 +10,8 @@ Work in a Ballerina library repo without breaking its build conventions. Other s
 
 **Paths.** `<skill-dir>` is the directory containing this SKILL.md. `scripts/...` and `references/...` are relative to it; every other path (`docs/spec/spec.md`, `.spec-gap/`, ...) is relative to the library repository root. Run scripts from the repository root as `python3 <skill-dir>/scripts/<name>.py`.
 
+**Worktree.** Work in a separate git worktree by default, never in the user's own checkout; see [worktrees.md](references/worktrees.md).
+
 ## Hard rules
 
 1. **Build and test with the Gradle wrapper** (`./gradlew ...`). Use `bal build` / `bal test` inside `ballerina/` only to run one test or diagnose a failure.

@@ -8,6 +8,7 @@ Skills for developers of Ballerina libraries. Vocabulary is in [GLOSSARY.md](../
 - Lean SKILL.md (under about 150 lines); per-type and per-topic detail in `references/`, loaded on demand.
 - Deterministic work in pure-Python scripts, tested.
 - Nothing is pushed, filed or posted without an explicit user yes.
+- Agents work in a separate git worktree by default (a sibling `<repo>.worktrees/<slug>` directory), never in the user's checkout, unless the user asks otherwise.
 - Plugin manifest with a version bump on every change, matching `ballerina-libdev`. Destined for a public ballerina-platform repository, then a PR to `ballerina-library/agent-skills`.
 - Generated connectors are excluded from spec work; their spec is the OpenAPI definition.
 

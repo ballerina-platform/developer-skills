@@ -10,18 +10,20 @@ Review a PR the way Ballerina library maintainers do, and prepare one GitHub rev
 
 **Paths.** `<skill-dir>` is the directory containing this SKILL.md. `scripts/...` and `references/...` are relative to it; every other path (`docs/spec/spec.md`, `.spec-gap/`, ...) is relative to the library repository root. Run scripts from the repository root as `python3 <skill-dir>/scripts/<name>.py`.
 
+**Worktree.** Work in a separate git worktree by default, never in the user's own checkout; see [worktrees.md](references/worktrees.md).
+
 ## Hard rules
 
 1. **Never approve.** Approving is the human's call. The review event is `COMMENT` or `REQUEST_CHANGES`, chosen by the user.
 2. **Never post without the user's yes** after they have seen the full draft (every comment, the event, the target PR).
-3. **Do not change the user's working tree.** Fetch the PR through `gh` (`gh pr view`, `gh pr diff`, `gh api`). To build or run reproducers, use a separate worktree (`git worktree add <dir> <ref>`), and remove it afterwards.
+3. **Do not change the user's working tree.** Fetch the PR through `gh` (`gh pr view`, `gh pr diff`, `gh api`) and review the code in a worktree at the PR head, which is also where you build or run reproducers.
 4. **A finding with security impact is never posted in public.** Show it to the user separately, marked non-public, and leave the decision on how to raise it to them. Do not put it in the draft review.
 5. Do not repeat comments that already exist on the PR (maintainers', CodeRabbit's, earlier rounds). Read them first.
 6. Only comment on what you verified or can point to. Mark a hypothesis as a question, not a defect.
 
 ## Steps
 
-1. **Gather.** PR metadata, base and head, changed files, CI checks, linked issue, existing reviews and threads. Then create a worktree at the PR head and do all reading, tracing, `detect_type.py` and PR-mode work there, so you review the PR's code and Spec, not whatever the user has checked out: `git fetch origin pull/<n>/head && git worktree add <dir> FETCH_HEAD` (use the right remote; remove the worktree when done). The diff and metadata:
+1. **Gather.** PR metadata, base and head, changed files, CI checks, linked issue, existing reviews and threads. Then create a detached worktree at the PR head (worktrees.md) and do all reading, tracing, `detect_type.py` and PR-mode work there, so you review the PR's code and Spec, not whatever the user has checked out. The diff and metadata:
    ```sh
    gh pr view <n> --json title,body,baseRefName,headRefName,headRefOid,files,statusCheckRollup,reviews,comments,closingIssuesReferences
    gh pr diff <n> > .pr-review/pr-<n>/change.diff

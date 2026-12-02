@@ -7,7 +7,7 @@
   - Section issue labels: `Type/Task`, `module/<name>`.
   - Bug leaf labels: `Type/Bug`, `module/<name>`, `Priority/High|Medium|Low`.
   - Other leaf labels (spec updates, missing tests, minor gaps, untested MUST): `Type/Task`, `module/<name>`. No team label on `ballerina-platform` issues.
-- Titles carry no package prefix; the `module/<name>` and `Area/*` labels identify the package and area.
+- Section and leaf titles carry no package prefix; the `module/<name>` and `Area/*` labels identify the package and area. The epic title is `[Ballerina][<library name>] Spec conformance gaps (<date>)` because it lives in a shared repository.
 
 These are conventions of one team; confirm them with the user and adjust. Labels must already exist in the target repo (`gh api repos/<repo>/labels --paginate --jq '.[].name'`). The script checks and stops on missing labels.
 

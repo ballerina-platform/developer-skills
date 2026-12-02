@@ -93,7 +93,7 @@ def detect(root: Path) -> dict:
         "has_load_tests": has("load-tests"),
         "has_test_utils": has("test-utils"),
         "changelog": first_named([""], ["changelog.md", "CHANGELOG.md", "Changelog.md"]),
-        "pr_template": first_named([".github", "", "docs"],
+        "pr_template": first_named([".github"],
                                    ["pull_request_template.md", "PULL_REQUEST_TEMPLATE.md",
                                     "PULL_REQUEST_TEMPLATE"]),
         "notes": [

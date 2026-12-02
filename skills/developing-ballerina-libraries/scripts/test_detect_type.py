@@ -13,17 +13,23 @@ def make(root: Path, files):
 
 
 class DetectTest(unittest.TestCase):
+    def test_root_level_template_is_ignored(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "graphql-tools"
+            make(root, ["pull_request_template.md"])
+            self.assertIsNone(detect(root)["pr_template"])
+
     def test_submodules_and_templates(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d) / "module-ballerinax-rabbitmq"
-            make(root, ["pull_request_template.md", "CHANGELOG.md"])
+            make(root, ["pull_request_template.md", ".github/pull_request_template.md", "CHANGELOG.md"])
             (root / "settings.gradle").write_text(
                 "include ':checkstyle'\ninclude ':rabbitmq-ballerina', ':rabbitmq-native'\n"
                 'include "${packageName}-examples"\n')
             r = detect(root)
             self.assertIn("rabbitmq-native", r["gradle_submodules"])
             self.assertEqual(r["changelog"], "CHANGELOG.md")
-            self.assertEqual(r["pr_template"], "pull_request_template.md")
+            self.assertEqual(r["pr_template"], ".github/pull_request_template.md")
 
     def run_case(self, name, files):
         with tempfile.TemporaryDirectory() as d:

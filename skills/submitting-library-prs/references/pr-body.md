@@ -2,7 +2,7 @@
 
 ## Template
 
-Use the repo's own template: `pull_request_template.md` or `PULL_REQUEST_TEMPLATE.md` in `.github/`, the repository root or `docs/` (some tool and connector repos keep it at the root; `detect_type.py` reports it as `pr_template`), or a `PULL_REQUEST_TEMPLATE/` folder (ask which). Keep its headings and order. The stdlib template is `Purpose`, `Examples`, `Checklist` (Linked to an issue; Updated the changelog; Added tests; Updated the spec; Checked native-image compatibility; plus repo-specific items). Tools and connector repos use longer WSO2-style templates; fill every section that has a place for content.
+Use the repo's template under `.github/`: `.github/pull_request_template.md` (or `PULL_REQUEST_TEMPLATE.md`, or a `.github/PULL_REQUEST_TEMPLATE/` folder: ask which). `detect_type.py` reports it as `pr_template`. Ignore templates at the repository root: some older packages still have them, but only `.github/` is current. Issue templates are irrelevant: issues are disabled on library repositories and tracked in `ballerina-platform/ballerina-library`. Keep its headings and order. The stdlib template is `Purpose`, `Examples`, `Checklist` (Linked to an issue; Updated the changelog; Added tests; Updated the spec; Checked native-image compatibility; plus repo-specific items). Tools and connector repos use longer WSO2-style templates; fill every section that has a place for content.
 
 If the repo has no template, use `Purpose`, `Examples`, `Checklist` with the five standard items.
 

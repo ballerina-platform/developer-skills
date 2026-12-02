@@ -22,7 +22,7 @@ Creates the issue tree from the drafts that `analyzing-spec-gaps` wrote to `.spe
 
 ## Steps
 
-1. **Locate the report.** Use the newest `.spec-gap/<date>/` that has `issues/`, or the one the user names. Read `report.md` summary to know what is being filed.
+1. **Locate the report.** Use the report directory the user names, or the newest `.spec-gap/<date>/` that has `issues/` in the checkout or worktree where the analysis ran (ask if you cannot find it). Read `report.md` summary to know what is being filed.
 2. **Validate.** `python3 <skill-dir>/scripts/validate_drafts.py <report-dir>`. Fix or ask about every problem. A clean result is required.
 3. **Check access and conventions.** `gh auth status`; `gh repo view <repo>` for both repos; confirm sub-issues work across repos (see [github-mechanics.md](references/github-mechanics.md)). Show the user the proposed repos and labels (default set: [github-mechanics.md](references/github-mechanics.md)) and get a yes.
 4. **Epic.** Dry run, show, get approval, then run with `--yes`:

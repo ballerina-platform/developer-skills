@@ -36,6 +36,7 @@ A spec is written once with `authoring-library-specs`. Gap analysis then compare
 - **Nothing leaves your machine without a yes.** Skills never push, open PRs, file issues or post review comments until you have seen the draft and confirmed.
 - **Security findings are never public.** They are listed to you, marked non-public, and never put in issues, PR titles, bodies or comments.
 - **Evidence over assertion.** Bugs are reproduced or labelled as read-only; builds are not claimed to pass unless they ran.
+- **Separate git worktrees by default.** Agents work in a worktree next to your checkout, never in your working tree, so your branch and uncommitted changes stay untouched.
 - **Gradle is the source of truth** for building and testing; `bal build` and `bal test` are for single tests and diagnosis.
 - **Conventional Commit PR titles**, because the libraries squash and merge and the title becomes the commit message. The skill proposes the title; overriding the format needs a good reason.
 - **Reviews never approve.** The skill drafts a review with the event you choose (comment or request changes); approving is yours.
@@ -75,4 +76,4 @@ Version 0.1.0. The skills have been tested at the script level and reviewed, but
 
 ## License
 
-Apache-2.0 (see the plugin manifest; the license file is to be added with the repository).
+Apache License 2.0, the same as the other Ballerina repositories. See [LICENSE](LICENSE).

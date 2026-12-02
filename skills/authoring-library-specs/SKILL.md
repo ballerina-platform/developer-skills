@@ -10,6 +10,8 @@ The implementation is the evidence; the Spec is the contract derived from it. Ev
 
 **Paths.** `<skill-dir>` is the directory containing this SKILL.md. `scripts/...` and `references/...` are relative to it; every other path (`docs/spec/spec.md`, `.spec-gap/`, ...) is relative to the library repository root. Run scripts from the repository root as `python3 <skill-dir>/scripts/<name>.py`.
 
+**Worktree.** Work in a separate git worktree by default, never in the user's own checkout; see [worktrees.md](references/worktrees.md).
+
 ## Stop conditions
 
 - Generated connector (spec is `docs/spec/openapi.json`): not applicable. Stop.
