@@ -43,7 +43,14 @@ A spec is written once with `authoring-library-specs`. Gap analysis then compare
 
 ## Installing
 
-Install the repository as a plugin or copy the `skills/` folders into your agent's skills directory. The plugin manifest is `.claude-plugin/plugin.json`. Exact instructions will be added once the repository is published.
+Clone the repository, then load it as a plugin or copy the skills into your agent.
+
+```sh
+git clone git@github.com:ballerina-platform/developer-skills.git
+```
+
+- **Claude Code, one session:** run `claude --plugin-dir <path to the clone>` from the library repository you are working in. The skills appear as `ballerina-library-skills:<skill name>`.
+- **Any other agent:** copy or symlink the folders under `skills/` into the directory your agent reads skills from. The plugin manifest is `.claude-plugin/plugin.json`.
 
 Requirements for the skills to be useful: the `gh` CLI authenticated for GitHub, `python3` (standard library only), and, for building libraries, the environment each library documents (JDK, Docker where tests need servers, and `packageUser` / `packagePAT` for GitHub Packages).
 
