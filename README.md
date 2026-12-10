@@ -59,6 +59,7 @@ Requirements for the skills to be useful: the `gh` CLI authenticated for GitHub,
 
 ```
 .claude-plugin/plugin.json     plugin manifest
+.claude-plugin/marketplace.json marketplace manifest
 skills/<name>/
   SKILL.md                     short orchestrator, loaded when the skill triggers
   references/                  detail loaded on demand (per type, per topic)

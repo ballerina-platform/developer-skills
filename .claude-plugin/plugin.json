@@ -3,5 +3,9 @@
   "displayName": "Ballerina Library Skills",
   "description": "Agent skills for developing, spec-analysing, submitting and reviewing Ballerina libraries.",
   "version": "0.1.0",
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Ballerina Platform",
+    "url": "https://github.com/ballerina-platform"
+  }
 }
