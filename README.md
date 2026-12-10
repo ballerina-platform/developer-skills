@@ -49,6 +49,7 @@ Clone the repository, then load it as a plugin or copy the skills into your agen
 git clone git@github.com:ballerina-platform/developer-skills.git
 ```
 
+- **Claude Code, persistent:** inside Claude Code run `/plugin marketplace add ballerina-platform/developer-skills`, then `/plugin install ballerina-library-skills@ballerina-developer-skills`.
 - **Claude Code, one session:** run `claude --plugin-dir <path to the clone>` from the library repository you are working in. The skills appear as `ballerina-library-skills:<skill name>`.
 - **Any other agent:** copy or symlink the folders under `skills/` into the directory your agent reads skills from. The plugin manifest is `.claude-plugin/plugin.json`.
 

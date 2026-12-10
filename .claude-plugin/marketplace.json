@@ -1,0 +1,19 @@
+{
+  "name": "ballerina-developer-skills",
+  "owner": {
+    "name": "Ballerina Platform",
+    "url": "https://github.com/ballerina-platform"
+  },
+  "metadata": {
+    "description": "Agent skills for Ballerina development."
+  },
+  "plugins": [
+    {
+      "name": "ballerina-library-skills",
+      "source": "./",
+      "description": "Agent skills for developing, spec-analysing, submitting and reviewing Ballerina libraries.",
+      "version": "0.1.0",
+      "license": "Apache-2.0"
+    }
+  ]
+}
