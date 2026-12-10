@@ -1,0 +1,9 @@
+[
+  {"prompt": "File the issues from the spec gap report", "should_trigger": true},
+  {"prompt": "Create the epic and sub-issues for the gap analysis we just did", "should_trigger": true},
+  {"prompt": "Publish .spec-gap/2026-12-02/ to GitHub", "should_trigger": true},
+  {"prompt": "Resume filing the gap issues, it stopped at the leaf tier", "should_trigger": true},
+  {"prompt": "Run a spec gap analysis", "should_trigger": false},
+  {"prompt": "File a bug about this crash", "should_trigger": false},
+  {"prompt": "Open a pull request", "should_trigger": false}
+]
