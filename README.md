@@ -43,17 +43,62 @@ A spec is written once with `authoring-library-specs`. Gap analysis then compare
 
 ## Installing
 
-Clone the repository, then load it as a plugin or copy the skills into your agent.
+### 1. Prerequisites
 
-```sh
-git clone git@github.com:ballerina-platform/developer-skills.git
+| Tool | Needed for | macOS | Linux | Windows |
+| --- | --- | --- | --- | --- |
+| `git` | cloning, worktrees | `brew install git` | your package manager (`apt install git`, `dnf install git`) | `winget install Git.Git` |
+| `gh` CLI, authenticated (`gh auth login`) | PRs, issues, reviews | `brew install gh` | [cli.github.com](https://cli.github.com/) packages | `winget install GitHub.cli` |
+| Python 3 (standard library only) | the helper scripts | `brew install python` | usually preinstalled; `apt install python3` | `winget install Python.Python.3.12` |
+
+To build libraries you also need what each library documents: a JDK, Docker where tests need servers, and `packageUser` / `packagePAT` for GitHub Packages.
+
+The skills call `python3`. On Windows the interpreter is usually `python` or `py -3`, so either work inside WSL, or make `python3` resolve (for example, copy `python.exe` to `python3.exe` in a folder on your `PATH`). Library builds run `./gradlew`, which is a shell script: on Windows build from WSL or Git Bash, or run `gradlew.bat` yourself in a native shell.
+
+### 2. Get the skills
+
+Pick one.
+
+**Claude Code, persistent (all OSs).** Inside Claude Code:
+
+```
+/plugin marketplace add ballerina-platform/developer-skills
+/plugin install ballerina-library-skills@ballerina-developer-skills
 ```
 
-- **Claude Code, persistent:** inside Claude Code run `/plugin marketplace add ballerina-platform/developer-skills`, then `/plugin install ballerina-library-skills@ballerina-developer-skills`.
-- **Claude Code, one session:** run `claude --plugin-dir <path to the clone>` from the library repository you are working in. The skills appear as `ballerina-library-skills:<skill name>`.
-- **Any other agent:** copy or symlink the folders under `skills/` into the directory your agent reads skills from. The plugin manifest is `.claude-plugin/plugin.json`.
+From a terminal, the same thing is `claude plugin marketplace add ballerina-platform/developer-skills` followed by `claude plugin install ballerina-library-skills@ballerina-developer-skills`. The skills appear as `ballerina-library-skills:<skill name>`. Update later with `/plugin marketplace update`.
 
-Requirements for the skills to be useful: the `gh` CLI authenticated for GitHub, `python3` (standard library only), and, for building libraries, the environment each library documents (JDK, Docker where tests need servers, and `packageUser` / `packagePAT` for GitHub Packages).
+**Claude Code, one session, from a clone.**
+
+```sh
+git clone https://github.com/ballerina-platform/developer-skills.git
+cd <the library repository you are working in>
+claude --plugin-dir <path to the clone>
+```
+
+The clone path is, for example, `~/developer-skills` on macOS and Linux or `$HOME\developer-skills` in PowerShell. SSH (`git@github.com:ballerina-platform/developer-skills.git`) works too.
+
+**Any other agent.** Copy or symlink each folder under `skills/` into the directory your agent reads skills from (check its documentation for the path).
+
+```sh
+# macOS and Linux
+ln -s "$PWD"/skills/* <your agent's skills directory>/
+```
+
+```powershell
+# Windows PowerShell (symlinks need Developer Mode or an elevated shell; otherwise copy)
+Get-ChildItem skills -Directory | ForEach-Object {
+  New-Item -ItemType SymbolicLink -Path "<your agent's skills directory>\$($_.Name)" -Target $_.FullName
+}
+# Copy instead of linking
+Copy-Item -Recurse skills\* "<your agent's skills directory>"
+```
+
+The plugin manifest is `.claude-plugin/plugin.json`.
+
+### 3. Check it works
+
+Run `/plugin` in Claude Code and confirm `ballerina-library-skills` is enabled, then ask for something like "build this library" in a Ballerina library repository.
 
 ## Repository layout
 
