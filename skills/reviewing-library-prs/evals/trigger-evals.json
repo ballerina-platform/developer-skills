@@ -1,0 +1,9 @@
+[
+  {"prompt": "Review PR 1841 in module-ballerina-graphql", "should_trigger": true},
+  {"prompt": "Review this pull request before I merge it", "should_trigger": true},
+  {"prompt": "Do a second review round, the author pushed fixes", "should_trigger": true},
+  {"prompt": "Check this PR against the spec and leave comments", "should_trigger": true},
+  {"prompt": "Open a PR for my changes", "should_trigger": false},
+  {"prompt": "Run a spec gap analysis on the whole library", "should_trigger": false},
+  {"prompt": "Review my code for bugs in the working tree", "should_trigger": false}
+]

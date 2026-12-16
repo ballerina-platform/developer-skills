@@ -1,0 +1,12 @@
+[
+  {"prompt": "Build this Ballerina library and run its tests", "should_trigger": true},
+  {"prompt": "The gradle build fails in module-ballerina-http with a dependency resolution error", "should_trigger": true},
+  {"prompt": "Fix this bug in the kafka connector and add a test", "should_trigger": true},
+  {"prompt": "Add rule tests for section 3.4 of the spec", "should_trigger": true},
+  {"prompt": "Which Gradle command runs only the compiler plugin tests?", "should_trigger": true},
+  {"prompt": "Generate a connector from this OpenAPI spec", "should_trigger": false},
+  {"prompt": "Open a PR for my changes", "should_trigger": false},
+  {"prompt": "Review PR 1841", "should_trigger": false},
+  {"prompt": "Analyze spec gaps in this library", "should_trigger": false},
+  {"prompt": "Write a Spring Boot service", "should_trigger": false}
+]

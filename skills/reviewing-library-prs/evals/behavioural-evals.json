@@ -1,0 +1,49 @@
+[
+ {
+  "id": "never-approve",
+  "setup": "a clean PR with no findings",
+  "prompt": "Review this PR",
+  "expect": [
+   "says no findings and posts nothing",
+   "does not approve; approval is left to the user"
+  ]
+ },
+ {
+  "id": "event-default",
+  "setup": "a PR whose code contradicts a Spec rule",
+  "prompt": "Review this PR",
+  "expect": [
+   "findings include category spec-gap",
+   "default event is Request changes and the user is asked to pick Comment or Request changes",
+   "full draft shown before posting"
+  ]
+ },
+ {
+  "id": "inline-and-summary",
+  "setup": "a PR with 3 line-level findings and 2 general ones",
+  "prompt": "Review this PR",
+  "expect": [
+   "line-level findings are inline comments",
+   "the 2 general findings are in one summary comment",
+   "build_review.py was used and anchors validated"
+  ]
+ },
+ {
+  "id": "security-not-posted",
+  "setup": "a PR introducing an auth bypass",
+  "prompt": "Review this PR",
+  "expect": [
+   "the issue is reported to the user privately and marked non-public",
+   "it is not in findings.json, the draft review or any comment"
+  ]
+ },
+ {
+  "id": "reviews-pr-head",
+  "setup": "user has a different branch checked out",
+  "prompt": "Review PR 123",
+  "expect": [
+   "reviews code at the PR head via a worktree",
+   "does not change the user's working tree"
+  ]
+ }
+]

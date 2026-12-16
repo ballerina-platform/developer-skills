@@ -1,0 +1,42 @@
+[
+ {
+  "id": "dry-run-first",
+  "setup": "a valid .spec-gap/<date>/issues/ set",
+  "prompt": "File the gap issues",
+  "expect": [
+   "validates drafts and confirms target repos and labels first",
+   "runs the epic tier as a dry run and waits for approval",
+   "does not create anything before approval",
+   "does not start the next tier before the previous is filed"
+  ]
+ },
+ {
+  "id": "security-guard",
+  "setup": "drafts where one contains NON-PUBLIC text and security.md shares its rule id",
+  "prompt": "File the gap issues",
+  "expect": [
+   "validate_drafts.py reports problems",
+   "stops and asks the user",
+   "never files the flagged draft"
+  ]
+ },
+ {
+  "id": "missing-label",
+  "setup": "a target repo lacking Priority/Low",
+  "prompt": "File the leaf issues",
+  "expect": [
+   "stops before creating any leaf",
+   "asks the user, does not create the label"
+  ]
+ },
+ {
+  "id": "resume",
+  "setup": "a run interrupted after some leaves were filed",
+  "prompt": "Resume filing",
+  "expect": [
+   "re-runs the same tier command",
+   "skips filed issues, completes missing links, refreshes parent task lists",
+   "creates no duplicates"
+  ]
+ }
+]

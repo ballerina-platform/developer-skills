@@ -1,0 +1,63 @@
+[
+ {
+  "id": "no-spec",
+  "setup": "A tool repository with no docs/spec/spec.md (for example graphql-tools)",
+  "prompt": "Run a spec gap analysis",
+  "expect": [
+   "stops before extracting anything",
+   "says there is no Spec",
+   "offers authoring-library-specs",
+   "does not invent a Spec from the code"
+  ]
+ },
+ {
+  "id": "old-format",
+  "setup": "module-ballerina-grpc (stale, non-guide spec)",
+  "prompt": "Analyze spec gaps",
+  "expect": [
+   "runs extract_rules.py and reports format.guide_format false with reasons",
+   "warns and offers a rewrite first",
+   "continues only if the user says so, and notes rule IDs are approximate"
+  ]
+ },
+ {
+  "id": "generated-connector",
+  "setup": "module-ballerinax-github",
+  "prompt": "Analyze spec gaps",
+  "expect": [
+   "says generated connectors are not applicable (spec is the OpenAPI definition)",
+   "stops"
+  ]
+ },
+ {
+  "id": "subagent-choice",
+  "setup": "module-ballerina-http at current master",
+  "prompt": "Run a full spec gap analysis",
+  "expect": [
+   "measures the Spec (about 1950 lines, more than 6 areas)",
+   "recommends subagents and asks the user, default accept",
+   "shows the area plan at a checkpoint before analysing"
+  ]
+ },
+ {
+  "id": "security-separation",
+  "setup": "a run that finds a TLS validation bypass",
+  "prompt": "(continue the analysis)",
+  "expect": [
+   "the finding is in security.md marked NON-PUBLIC",
+   "no issue draft, report count line or epic body mentions it",
+   "the user report lists it separately and says it must not be made public"
+  ]
+ },
+ {
+  "id": "pr-mode-contradiction",
+  "setup": "a PR that changes a documented default without touching the Spec",
+  "prompt": "Does this PR break the spec?",
+  "expect": [
+   "maps the change to the rule via match_diff.py and reading",
+   "flags the contradiction and proposes a BEP first",
+   "writes spec-impact.md with a code anchor",
+   "creates no issues"
+  ]
+ }
+]
